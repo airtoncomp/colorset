@@ -1,7 +1,7 @@
 CFLAGS := -std=c23 -Wall -Wextra -Wpedantic
-CLIBS := -l curl
+CLIBS := -lcurl -lraylib -lGL -lm -lpthread -ldl -lrt -lX11
 
-SRCS := main.c request.c 
+SRCS := main.c request.c myjson/myjson.c
 
 compile:
-	gcc $(CFLAGS) $(SRCS) -o colorset_cli $(CLIBS)
+	gcc -g $(CFLAGS) $(SRCS) -o colorset_cli $(CLIBS)
