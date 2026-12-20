@@ -1,0 +1,3 @@
+[submodule "cli/myjson"]
+	path = cli/myjson
+	url = https://github.com/airtoncomp/myjson.git
