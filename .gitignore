@@ -1,39 +1,35 @@
 # --- C Build Artifacts ---
-*.o
-*.obj
-*.a
-*.la
-*.lo
-*.so
-*.so.*
-*.dylib
-*.dll
-*.exe
-*.out
-*.app
-*.gch
-*.pch
-*.d
-
-# Common build directories (uncomment if you use them)
-build/
-bin/
+cli/*.o
+cli/*.obj
+cli/*.a
+cli/*.la
+cli/*.lo
+cli/*.so
+cli/*.so.*
+cli/*.dylib
+cli/*.dll
+cli/*.exe
+cli/*.out
+cli/*.app
+cli/*.gch
+cli/*.pch
+cli/*.d
 
 # --- Go Build & Test Artifacts ---
-*.test
-*.prof
-coverage.out
-coverage.html
+srv/*.test
+srv/*.prof
+srv/coverage.out
+srv/coverage.html
 
 # Go workspace file (if used locally)
-go.work
-go.work.sum
+srv/go.work
+srv/go.work.sum
 
 # --- Project Binaries ---
 # Add the specific names of your compiled C and Go executables below
 # e.g.:
-# my_c_app
-# my_go_tool
+cli/colorset_cli
+srv/colorset_srv
 
 # --- Debugging & Core Dumps ---
 *.dSYM/
@@ -44,3 +40,10 @@ vgcore.*
 *.swo
 *~
 
+cli/*.swp
+cli/*.swo
+cli/*~
+
+srv/*.swp
+srv/*.swo
+srv/*~
