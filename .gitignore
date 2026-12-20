@@ -1,0 +1,46 @@
+# --- C Build Artifacts ---
+*.o
+*.obj
+*.a
+*.la
+*.lo
+*.so
+*.so.*
+*.dylib
+*.dll
+*.exe
+*.out
+*.app
+*.gch
+*.pch
+*.d
+
+# Common build directories (uncomment if you use them)
+build/
+bin/
+
+# --- Go Build & Test Artifacts ---
+*.test
+*.prof
+coverage.out
+coverage.html
+
+# Go workspace file (if used locally)
+go.work
+go.work.sum
+
+# --- Project Binaries ---
+# Add the specific names of your compiled C and Go executables below
+# e.g.:
+# my_c_app
+# my_go_tool
+
+# --- Debugging & Core Dumps ---
+*.dSYM/
+core
+vgcore.*
+
+*.swp
+*.swo
+*~
+
