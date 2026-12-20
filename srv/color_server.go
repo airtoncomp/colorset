@@ -10,14 +10,14 @@ import (
 
 // Colors
 
-type RgbNotation struct {
-    R, G, B int
+type RgbSpace struct {
+    R, G, B uint8
 }
 
 type Color struct {
     Name        string
     Hex         string
-    Rgb         RgbNotation
+    Rgb         RgbSpace
     Category    string
 }
 
@@ -30,12 +30,9 @@ type ColorSet struct {
 // Errors
 
 const (
-    ErrFileNotFound = iota
+    ErrFileNotFound = "Server Error: Failed to load color set"
+    ErrMalformedData = "Server Error: Malformed data set"
 )
-
-func errToStr(m map[int]string, err int) string {
-    return m[err]
-}
 
 // Functions
 
@@ -48,35 +45,50 @@ func openColorFile(name string) *os.File {
     return file
 }
 
-func colors(w http.ResponseWriter, req *http.Request) {
-    file := openColorFile("colors.json")
-    if file != nil { defer file.Close() }
-
-    //TODO: decode json
-    dec := json.NewDecoder(file)
-    //t, err := dec.Token()
-    //if err != nil {
-    //    log.Println(err)
-    //}
-    //fmt.Printf("%T: %v\n", t, t)
-
+func decodeJsonFile(file *os.File) (ColorSet, error) {
     var cs ColorSet
-    err := dec.Decode(&cs)
-    if (err != nil) {
+    dec := json.NewDecoder(file)
+    if err := dec.Decode(&cs); err != nil {
         log.Println(err)
+        return ColorSet{}, err
     }
-    fmt.Printf("%T", cs)
+    return cs, nil
 }
 
-func createErrorMap() map[int]string {
-    m := make(map[int]string)
-    m[ErrFileNotFound] = "Server Error: Failed to load color set"
-    return m
+func colorSetToBytes(cs ColorSet) ([]byte, error) {
+    raw, err := json.Marshal(&cs)
+    if err != nil {
+        log.Println(err)
+        return nil, err
+    }
+    return raw, nil
+}
+
+func colors(w http.ResponseWriter, req *http.Request) {
+    file := openColorFile("colors.json")
+    if file == nil { 
+        w.Write([]byte(ErrFileNotFound))
+        return
+    }
+    defer file.Close()
+
+    cs, err := decodeJsonFile(file)
+    if err != nil {
+        w.Write([]byte(ErrMalformedData))
+        return
+    }
+
+    raw, err := colorSetToBytes(cs)
+    if err != nil {
+        w.Write([]byte(ErrMalformedData))
+        return
+    }
+
+    w.Write(raw)
 }
 
 func main() {
-    //m := createErrorMap()
-    //fmt.Println(errToStr(m, ErrFileNotFound))
+    fmt.Println("Color set server is running...")
 
     http.HandleFunc("/colors", colors);
     http.ListenAndServe(":8080", nil);
