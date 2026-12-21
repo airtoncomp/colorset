@@ -85,6 +85,8 @@ func colors(w http.ResponseWriter, req *http.Request) {
     }
 
     w.Write(raw)
+
+    fmt.Println("Sent:\n", string(raw))
 }
 
 func main() {
