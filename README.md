@@ -6,7 +6,7 @@ to the server of color set and plot the colors on screen.
 
 Developed just for experimentation.
 
-![ColorSet Toy](images/colorset_toy.png)
+![ColorSet Toy](colorset_toy.png)
 
 ## Run
 
