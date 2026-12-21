@@ -12,12 +12,19 @@ Developed just for experimentation.
 
 Start server:
 
+- The server listen on localhost and serves color set as JSON data.
+
 ```
 cd srv/
 go run color_server.go
 ```
 
 Start client:
+
+- The client make GET request on localhost:8080/colors, parses JSON data
+  draw shapes and texts on screen with colors.
+
+- The color set is shown as set of 5 colors per time.
 
 ```
 cd cli/
