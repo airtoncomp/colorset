@@ -69,6 +69,8 @@ int main()
     }
 
     CloseWindow();
+
+    free(colors);
      
     return 0;
 }
