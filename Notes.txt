@@ -1,0 +1,23 @@
+=====================================
+FIRST IMPRESSIONS
+=====================================
+
+- Coding in Go feels like coding in C
+
+- Easy to code and learn for someone with C background
+
+- Go feels flat because there is no inheritance or class hierarchy.
+  Although, it has structs with methods, but still feels like
+  flat code like C
+
+- Feels good for developing Web APIs
+
+- Raylib is surprinsingly simple to understand compared to
+  OpenGL and SDL because of some layers of abstraction.
+
+- Due to the abstraction, Raylib can give speed on development
+  but it might lack ways to control graphics if someone needs more.
+  However, it feels cool especially for small projects.
+
+- Overall, my first impressions on both (Go and Raylib) are good.
+  Very satisfied with first trial.
